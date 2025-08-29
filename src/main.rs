@@ -1,12 +1,8 @@
 use gtk::prelude::*;
-use gtk::{Application, ApplicationWindow,
-    Box as GtkBox, Image, Label, Orientation};
+use gtk::{Application, ApplicationWindow, Box as GtkBox, Image, Label, Orientation};
 
 fn main() {
-    let app = Application::new(
-        Some("com.shinglyu.catsay-gui"),
-        Default::default()
-    );
+    let app = Application::new(Some("com.shinglyu.catsay-gui"), Default::default());
 
     app.connect_activate(|app| {
         let window = ApplicationWindow::new(app);
@@ -14,15 +10,11 @@ fn main() {
         window.set_default_size(350, 70);
 
         let layout_box = GtkBox::new(Orientation::Vertical, 0);
-        
-        let label = Label::new(
-            Some("Meow!\n       \\\n        \\")
-        );
+
+        let label = Label::new(Some("Meow!\n       \\\n        \\"));
         layout_box.add(&label);
-        
-        let cat_image = Image::from_file(
-            "./images/cat.jpeg"
-        );
+
+        let cat_image = Image::from_file("./images/cat.jpeg");
         layout_box.add(&cat_image);
 
         window.add(&layout_box);
